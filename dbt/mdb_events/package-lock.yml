@@ -1,0 +1,3 @@
+packages:
+  - local: ../mdb_requests
+sha1_hash: 4786c90d7d79e61b1f1af172831aad8bfd702f0a

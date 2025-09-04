@@ -1,0 +1,11 @@
+mdb:
+  target: dev
+  outputs:
+    dev:
+      type: clickhouse
+      schema: requests
+      host: localhost
+      port: 5050
+      user: default
+      password: ''
+      secure: False

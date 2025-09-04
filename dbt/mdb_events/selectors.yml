@@ -1,0 +1,7 @@
+selectors:
+  - name: exclude_cross
+    definition:
+      union:
+        - exclude:
+            - method: tag
+              value: cross

@@ -1,0 +1,20 @@
+
+version: 2
+
+models:
+  - name: requests__hour_requests_local
+    description: >
+      Агрегированные события рекламы (requests)
+    columns:
+      - name: timestamp
+        type: DateTime32
+        description: Дата
+      - name: pad_id
+        type: UInt64
+        description: Pad
+      - name: count
+        description: Количество показов
+  - name: requests__hour_requests_local_mv
+    description: >
+      MV из target.events в requests__hour_requests_local
+  

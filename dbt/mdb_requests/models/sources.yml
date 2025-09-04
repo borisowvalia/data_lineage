@@ -1,0 +1,22 @@
+version: 2
+
+sources:
+  - name: mdb_requests
+    description: Источники данных для кластера requests
+    loader: ch_sender
+    database: target
+    tables:
+      - name: requests_local
+        schema: target
+        description: >
+          Сырые события реквестов
+        columns:
+          - name: date
+            type: DateTime32
+            description: Дата
+          - name: pad_id
+            type: UInt64
+            description: Рекламодатель
+          - name: a_amount
+            type: UInt64
+            description: Деньги

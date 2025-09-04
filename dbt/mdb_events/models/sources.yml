@@ -1,0 +1,36 @@
+version: 2
+
+sources:
+  - name: mdb_events
+    description: Источники данных для кластера events
+    loader: ch_sender
+    database: target
+    tables:
+      - name: events_local
+        schema: target
+        description: >
+          Сырые события рекламы
+        columns:
+          - name: date
+            type: DateTime32
+            description: Дата
+          - name: campaign_id
+            type: UInt64
+            description: Кампания
+          - name: advertiser_id
+            type: UInt64
+            description: Рекламодатель
+          - name: a_amount
+            type: UInt64
+            description: Деньги
+
+exposures:
+  - name: REDASH__sales_dashboard_exposure
+    type: dashboard
+    owner:
+      name: ''
+      email: ''
+    depends_on:
+      - ref('mdb_events', 'events__conversion_events')
+    url: https://redash.vk/dashboards/123
+    maturity: high

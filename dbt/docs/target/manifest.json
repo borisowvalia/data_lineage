@@ -1,0 +1,451 @@
+{
+    "metadata": {
+        "dbt_schema_version": "https://schemas.getdbt.com/dbt/manifest/v12.json",
+        "dbt_version": "1.8.9",
+        "generated_at": "2024-12-23T19:41:41.219786Z",
+        "invocation_id": "73bf9fe9-4f9e-4c32-9cbf-a0b1aba4dca3",
+        "env": {},
+        "project_name": "base_project",
+        "project_id": "18817526a1af0ecf95759393532cbcb2",
+        "user_id": "8d17c57b-a6da-4e20-a2fd-4f155ad6e7ae",
+        "send_anonymous_usage_stats": true,
+        "adapter_type": "clickhouse"
+    },
+    "nodes": {
+        "model.cluster.cluster__database__table_name_local_1": {
+            "database": "cluster",
+            "schema": "database",
+            "name": "cluster__database__table_local_1",
+            "resource_type": "model",
+            "package_name": "cluster",
+            "original_file_path": "tables/cluster__database__table_name_local_1",
+            "unique_id": "model.cluster.cluster__database__table_name_local_1",
+            "fqn": [
+                "cluster",
+                "cluster__database__table_local_1"
+            ],
+            "alias": "model.cluster.cluster__database__table_name_local_1",
+            "config": {
+                "enabled": true
+            },
+            "tags": ["LOCAL"],
+            "description": "Описание таблицы ...",
+            "columns": {
+                "timestamp": {
+                    "name": "timestamp",
+                    "description": "Дата",
+                    "meta": {"DEFAULT": "123", "ALIAS": ""},
+                    "type": "DateTime32"
+                },
+                "advertiser_id": {
+                    "name": "advertiser_id",
+                    "description": "ID Рекламодатедя",
+                    "meta": {"DEFAULT": "123", "ALIAS": ""},
+                    "type": "UInt64"
+                }
+            },
+            "meta": {
+                "Updated": "2025-07-30 00:00:00",
+                "ENGINE": "ReplciatedSummingMergeTree",
+                "ORDER BY": "(advertiser_id, pad_id)",
+                "TTL": "14d"
+            },
+            "docs": {
+                "show": true,
+                "node_color": "#3495eb"
+            },
+            "relation_name": "cluster.cluster__database__table_local_1",
+            "raw_code": "CREATE TABLE requests.hours_requests_local\n(\n\ttimestamp DateTime32\n)\nENGINE=SummingMergeTree()\nORDER BY (...)",
+            "language": "sql",
+            "depends_on": {
+                "macros": [],
+                "nodes": [
+                    "source.mdb.target.events"
+                ]
+            },
+            "compiled_code": "\n\nSELECT\n    *\nFROM statapid.hour_requests_local_mv",
+            "extra_ctes_injected": true,
+            "extra_ctes": [],
+            "access": "protected",
+            "constraints": [],
+            "version": null,
+            "latest_version": "2025-07-30 00:00:00",
+            "deprecation_date": null,
+            "source": [
+                "SOURCE",
+                "requests"
+            ]
+        },
+        "model.cluster.cluster__database__table_name_local_2": {
+            "database": "cluster",
+            "schema": "database",
+            "name": "cluster__database__table_local_2",
+            "resource_type": "model",
+            "package_name": "cluster",
+            "original_file_path": "tables/cluster__database__table_name_local_2",
+            "unique_id": "model.cluster.cluster__database__table_name_local_2",
+            "fqn": [
+                "cluster",
+                "cluster__database__table_local_2"
+            ],
+            "alias": "model.cluster.cluster__database__table_name_local_2",
+            "config": {
+                "enabled": true
+            },
+            "tags": ["LOCAL"],
+            "description": "Описание таблицы ...",
+            "columns": {
+                "timestamp": {
+                    "name": "timestamp",
+                    "description": "\u0414\u0430\u0442\u0430",
+                    "meta": {"ds": "123", "ds2": "1234"},
+                    "type": "DateTime32"
+                },
+                "advertiser_id": {
+                    "name": "advertiser_id",
+                    "description": "ID Рекламодатедя",
+                    "meta": {"DEFAULT": "123", "ALIAS": ""},
+                    "type": "UInt64"
+                }
+            },
+            "meta": {
+                "Updated": "2025-07-30 00:00:00",
+                "ENGINE": "ReplciatedSummingMergeTree",
+                "ORDER BY": "(advertiser_id, pad_id)",
+                "TTL": "14d"
+            },
+            "docs": {
+                "show": true,
+                "node_color": "#3495eb"
+            },
+            "relation_name": "cluster.cluster__database__table_local_2",
+            "raw_code": "CREATE TABLE requests.hours_requests_local\n(\n\ttimestamp DateTime32\n)\nENGINE=SummingMergeTree()\nORDER BY (...)",
+            "language": "sql",
+            "depends_on": {
+                "macros": [],
+                "nodes": [
+                    "source.mdb.target.telemetry_events"
+                ]
+            },
+            "compiled_code": "\n\nSELECT\n    *\nFROM statapid.hour_requests_local_mv",
+            "extra_ctes_injected": true,
+            "extra_ctes": [],
+            "access": "protected",
+            "constraints": [],
+            "version": null,
+            "latest_version": "2025-07-30 00:00:00",
+            "deprecation_date": null,
+            "source": [
+                "SOURCE",
+                "telemetry_events"
+            ]
+        },
+        "model.cluster.cluster__database__table_name_merge": {
+            "database": "cluster",
+            "schema": "database",
+            "name": "cluster__database__table_name_merge",
+            "resource_type": "model",
+            "package_name": "cluster",
+            "original_file_path": "tables/cluster__database__table_name_merge",
+            "unique_id": "model.cluster.cluster__database__table_name_merge",
+            "fqn": [
+                "cluster",
+                "cluster__database__table_name_merge"
+            ],
+            "alias": "model.cluster.cluster__database__table_name_merge",
+            "config": {
+                "enabled": true
+            },
+            "tags": ["LOCAL"],
+            "description": "Описание таблицы ...",
+            "columns": {
+                "timestamp": {
+                    "name": "timestamp",
+                    "description": "\u0414\u0430\u0442\u0430",
+                    "meta": {"ds": "123", "ds2": "1234"},
+                    "type": "DateTime32"
+                },
+                "advertiser_id": {
+                    "name": "advertiser_id",
+                    "description": "ID Рекламодатедя",
+                    "meta": {"DEFAULT": "123", "ALIAS": ""},
+                    "type": "UInt64"
+                }
+            },
+            "meta": {
+                "Updated": "2025-07-30 00:00:00",
+                "ENGINE": "ReplciatedSummingMergeTree",
+                "ORDER BY": "(advertiser_id, pad_id)",
+                "TTL": "14d"
+            },
+            "docs": {
+                "show": true,
+                "node_color": "#0471c9"
+            },
+            "relation_name": "cluster.cluster__database__table_name_merge",
+            "raw_code": "CREATE TABLE requests.hours_requests_local\n(\n\ttimestamp DateTime32\n)\nENGINE=SummingMergeTree()\nORDER BY (...)",
+            "language": "sql",
+            "depends_on": {
+                "macros": [],
+                "nodes": [
+                    "model.cluster.cluster__database__table_name_local_1",
+                    "model.cluster.cluster__database__table_name_local_2"
+                ]
+            },
+            "compiled_code": "\n\nSELECT\n    *\nFROM statapid.hour_requests_local_mv",
+            "extra_ctes_injected": true,
+            "extra_ctes": [],
+            "access": "protected",
+            "constraints": [],
+            "version": null,
+            "latest_version": "2025-07-30 00:00:00",
+            "deprecation_date": null,
+            "source": []
+        },
+        "model.cluster_2.cluster_2__database__table_name_local_1": {
+            "database": "cluster_2",
+            "schema": "database",
+            "name": "cluster_2__database__table_local_1",
+            "resource_type": "model",
+            "package_name": "cluster_2",
+            "original_file_path": "tables/",
+            "unique_id": "model.cluster_2.cluster_2__database__table_name_local_1",
+            "fqn": [
+                "cluster_2",
+                "cluster_2__database__table_local_1"
+            ],
+            "alias": "model.cluster_2.cluster_2__database__table_name_local_1",
+            "config": {
+                "enabled": true
+            },
+            "tags": ["LOCAL"],
+            "description": "Описание таблицы ...",
+            "columns": {
+                "timestamp": {
+                    "name": "timestamp",
+                    "description": "\u0414\u0430\u0442\u0430",
+                    "meta": {"ds": "123", "ds2": "1234"},
+                    "type": "DateTime32"
+                },
+                "advertiser_id": {
+                    "name": "advertiser_id",
+                    "description": "ID Рекламодатедя",
+                    "meta": {"DEFAULT": "123", "ALIAS": ""},
+                    "type": "UInt64"
+                }
+            },
+            "meta": {
+                "Updated": "2025-07-30 00:00:00",
+                "ENGINE": "ReplciatedSummingMergeTree",
+                "ORDER BY": "(advertiser_id, pad_id)",
+                "TTL": "14d"
+            },
+            "docs": {
+                "show": true,
+                "node_color": "#3495eb"
+            },
+            "relation_name": "cluster_2.cluster_2__database__table_local_1",
+            "raw_code": "CREATE TABLE requests.hours_requests_local\n(\n\ttimestamp DateTime32\n)\nENGINE=SummingMergeTree()\nORDER BY (...)",
+            "language": "sql",
+            "depends_on": {
+                "macros": [],
+                "nodes": [
+                    "source.mdb.target.requests"
+                ]
+            },
+            "compiled_code": "\n\nSELECT\n    *\nFROM statapid.hour_requests_local_mv",
+            "extra_ctes_injected": true,
+            "extra_ctes": [],
+            "access": "protected",
+            "constraints": [],
+            "version": null,
+            "latest_version": "2025-07-30 00:00:00",
+            "deprecation_date": null,
+            "source": [
+                "SOURCE",
+                "requests"
+            ]
+        }
+    },
+    "sources": {
+        "source.mdb.target.requests": {
+            "database": "mdb",
+            "schema": "target",
+            "name": "requests",
+            "resource_type": "source",
+            "package_name": "target",
+            "unique_id": "source.mdb.target.requests",
+            "fqn": [
+                "mdb",
+                "target",
+                "requests"
+            ],
+            "source_name": "SOURCE",
+            "source_description": "Пайплайн статистики",
+            "loader": "ch_sender",
+            "identifier": "requests",
+            "description": "Поток requests",
+            "meta": {},
+            "source_meta": {},
+            "tags": [],
+            "config": {
+                "enabled": true
+            },
+            "docs": {
+                "show": true,
+                "node_color": "#03ad53"
+            }
+        },
+        "source.mdb.target.events": {
+            "database": "mdb",
+            "schema": "target",
+            "name": "events",
+            "resource_type": "source",
+            "package_name": "target",
+            "unique_id": "source.mdb.target.events",
+            "fqn": [
+                "mdb",
+                "target",
+                "events"
+            ],
+            "source_name": "SOURCE",
+            "source_description": "Пайплайн статистики",
+            "loader": "ch_sender",
+            "identifier": "events",
+            "description": "Поток events",
+            "meta": {},
+            "source_meta": {},
+            "tags": [],
+            "config": {
+                "enabled": true
+            },
+            "docs": {
+                "show": true,
+                "node_color": "#03ad53"
+            }
+        },
+        "source.mdb.target.telemetry_events": {
+            "database": "mdb",
+            "schema": "target",
+            "name": "telemetry_events",
+            "resource_type": "source",
+            "package_name": "target",
+            "unique_id": "source.mdb.target.telemetry_events",
+            "fqn": [
+                "mdb",
+                "target",
+                "telemetry_events"
+            ],
+            "source_name": "SOURCE",
+            "source_description": "Пайплайн статистики",
+            "loader": "ch_sender",
+            "identifier": "telemetry_events",
+            "description": "Поток events",
+            "meta": {},
+            "source_meta": {},
+            "tags": [],
+            "config": {
+                "enabled": true
+            },
+            "docs": {
+                "show": true,
+                "node_color": "#03ad53"
+            }
+        },
+        "source.mdb.target.fast_events": {
+            "database": "mdb",
+            "schema": "target",
+            "name": "fast_events",
+            "resource_type": "source",
+            "package_name": "target",
+            "unique_id": "source.mdb.target.fast_events",
+            "fqn": [
+                "mdb",
+                "target",
+                "fast_events"
+            ],
+            "source_name": "SOURCE",
+            "source_description": "Пайплайн статистики",
+            "loader": "ch_sender",
+            "identifier": "fast_events",
+            "description": "Поток fast_events",
+            "meta": {},
+            "source_meta": {},
+            "tags": [],
+            "config": {
+                "enabled": true
+            },
+            "docs": {
+                "show": true,
+                "node_color": "#03ad53"
+            }
+        }
+    },
+    "docs": {
+        "doc.dbt.__overview__": {
+            "name": "__overview__",
+            "resource_type": "doc",
+            "package_name": "dbt",
+            "path": "overview.md",
+            "original_file_path": "docs/overview.md",
+            "unique_id": "doc.dbt.__overview__",
+            "block_contents": "### Welcome!\n\nWelcome to the auto-generated documentation for your dbt project!\n\n### Navigation\n\nYou can use the `Project` and `Database` navigation tabs on the left side of the window to explore the models\nin your project.\n\n#### Project Tab\nThe `Project` tab mirrors the directory structure of your dbt project. In this tab, you can see all of the\nmodels defined in your dbt project, as well as models imported from dbt packages.\n\n#### Database Tab\nThe `Database` tab also exposes your models, but in a format that looks more like a database explorer. This view\nshows relations (tables and views) grouped into database schemas. Note that ephemeral models are _not_ shown\nin this interface, as they do not exist in the database.\n\n### Graph Exploration\nYou can click the blue icon on the bottom-right corner of the page to view the lineage graph of your models.\n\nOn model pages, you'll see the immediate parents and children of the model you're exploring. By clicking the `Expand`\nbutton at the top-right of this lineage pane, you'll be able to see all of the models that are used to build,\nor are built from, the model you're exploring.\n\nOnce expanded, you'll be able to use the `--select` and `--exclude` model selection syntax to filter the\nmodels in the graph. For more information on model selection, check out the [dbt docs](https://docs.getdbt.com/docs/model-selection-syntax).\n\nNote that you can also right-click on models to interactively filter and explore the graph.\n\n---\n\n### More information\n\n- [What is dbt](https://docs.getdbt.com/docs/introduction)?\n- Read the [dbt viewpoint](https://docs.getdbt.com/docs/viewpoint)\n- [Installation](https://docs.getdbt.com/docs/installation)\n- Join the [dbt Community](https://www.getdbt.com/community/) for questions and discussion"
+        },
+        "doc.base_project.__overview__": {
+            "name": "__overview__",
+            "resource_type": "doc",
+            "package_name": "base_project",
+            "path": "overview.md",
+            "original_file_path": "models/overview.md",
+            "unique_id": "doc.base_project.__overview__",
+            "block_contents": "##  Clickhouse-\u043a\u043b\u0430\u0441\u0442\u0435\u0440\u044b \u0441\u0442\u0430\u0442\u0438\u0441\u0442\u0438\u043a\u0438 \n - [events](#!/source_list/mdb_events)"
+        }
+    },
+    "exposures": {},
+    "metrics": {},
+    "groups": {},
+    "selectors": {},
+    "disabled": {},
+    "parent_map": {
+        "model.cluster.cluster__database__table_name_local_1": [
+            "source.mdb.target.requests"
+        ],
+        "model.cluster.cluster__database__table_name_local_2": [
+            "source.mdb.target.telemetry_events"
+        ],
+        "model.cluster_2.cluster_2__database__table_name_local_1": [
+            "source.mdb.target.requests"
+        ],
+        "model.cluster.cluster__database__table_name_merge": [
+            "model.cluster.cluster__database__table_name_local_1",
+            "model.cluster.cluster__database__table_name_local_2"
+        ],
+        "source.mdb.target.telemetry_events": [],
+        "source.mdb.target.events": [],
+        "source.mdb.target.fast_events": [],
+        "source.mdb.target.requests": []
+    },
+    "child_map": {
+        "model.cluster.cluster__database__table_name_local_1": [
+             "model.cluster.cluster__database__table_name_merge"
+        ],
+        "model.cluster_2.cluster_2__database__table_name_local_1": [],
+        "model.cluster.cluster__database__table_name_local_2": [
+            "model.cluster.cluster__database__table_name_merge"
+        ],
+        "model.cluster.cluster__database__table_name_merge": [],
+        "source.mdb.target.events": [],
+        "source.mdb.target.telemetry_events": [
+            "model.cluster.cluster__database__table_name_local_2"
+        ],
+        "source.mdb.target.fast_events": [],
+        "source.mdb.target.requests": [
+            "model.cluster.cluster__database__table_name_local_1",
+            "model.cluster_2.cluster_2__database__table_name_local_1"
+        ]
+    },
+    "group_map": {},
+    "saved_queries": {},
+    "semantic_models": {},
+    "unit_tests": {}
+}
